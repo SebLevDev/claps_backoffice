@@ -6,6 +6,7 @@ namespace Infra\Symfony\Controller;
 
 use Domain\Contact\ContactRequest;
 use Domain\Contact\RegistrationRequest;
+use Infra\Symfony\Form\AntiSpam\AntiSpamChecker;
 use Infra\Symfony\Form\Type\ContactRequestType;
 use Infra\Symfony\Form\Type\RegistrationRequestType;
 use Infra\Symfony\Service\ReferencesDataProvider;
@@ -25,6 +26,7 @@ class GroupController extends AbstractController
         private readonly StagesDataProvider     $workshopsProvider,
         private readonly VoyagesDataProvider    $tripsProvider,
         private readonly ReferencesDataProvider $referencesProvider,
+        private readonly AntiSpamChecker        $antiSpamChecker,
     ) {}
 
     #[Route('/history', name: 'app_history')]
@@ -113,6 +115,13 @@ class GroupController extends AbstractController
         $contactForm = $this->createForm(ContactRequestType::class, new ContactRequest());
         $contactForm->handleRequest($request);
 
+        // Bots get the same success response, without any e-mail being sent.
+        if ($contactForm->isSubmitted() && $this->antiSpamChecker->isSpam($contactForm)) {
+            $this->addFlash('success', 'Votre message a bien été envoyé, merci ! Nous vous répondrons rapidement.');
+
+            return $this->redirectToRoute('app_contact', ['sent' => 'contact']);
+        }
+
         if ($contactForm->isSubmitted() && $contactForm->isValid()) {
             $this->sendContactEmail($contactForm->getData(), $mailer);
 
@@ -123,6 +132,12 @@ class GroupController extends AbstractController
 
         $registrationForm = $this->createForm(RegistrationRequestType::class, new RegistrationRequest());
         $registrationForm->handleRequest($request);
+
+        if ($registrationForm->isSubmitted() && $this->antiSpamChecker->isSpam($registrationForm)) {
+            $this->addFlash('success', 'Votre demande d\'inscription a bien été envoyée, merci ! Un responsable vous recontactera pour la finaliser.');
+
+            return $this->redirectToRoute('app_contact', ['sent' => 'inscription']);
+        }
 
         if ($registrationForm->isSubmitted() && $registrationForm->isValid()) {
             $this->sendRegistrationEmail($registrationForm->getData(), $mailer);

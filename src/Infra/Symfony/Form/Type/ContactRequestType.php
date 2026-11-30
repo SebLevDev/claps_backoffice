@@ -46,6 +46,7 @@ class ContactRequestType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => ContactRequest::class,
+            'anti_spam' => true,
         ]);
     }
 }

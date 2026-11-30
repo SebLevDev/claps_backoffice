@@ -67,6 +67,7 @@ class RegistrationRequestType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => RegistrationRequest::class,
+            'anti_spam' => true,
         ]);
     }
 }
