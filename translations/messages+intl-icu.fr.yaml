@@ -140,6 +140,8 @@ event:
     is_highlight: "Mise en avant"
     type: "Type"
     end_date: "Date de fin"
+    link: "Lien"
+    link_help: "Facultatif. Page vers laquelle renvoie l'événement dans l'agenda : chemin du site (ex. /shows/gala/2027) ou adresse complète (https://…)."
 
 media_photo:
   crud:

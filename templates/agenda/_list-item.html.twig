@@ -1,15 +1,17 @@
 {% set fr_months = ['', 'JAN', 'FÉV', 'MAR', 'AVR', 'MAI', 'JUN', 'JUL', 'AOÛ', 'SEP', 'OCT', 'NOV', 'DÉC'] %}
 {% set type_labels = {spectacle: 'Spectacle', stage: 'Stage', voyage: 'Voyage', cours: 'Cours'} %}
-<div class="event-item">
+{% set event_link = event.link ?? null %}
+{% set is_external = event_link and event_link starts with 'http' %}
+<{{ event_link ? 'a' : 'div' }} class="event-item{{ event_link ? ' event-item-link' }}"{% if event_link %} href="{{ event_link }}"{% if is_external %} target="_blank" rel="noopener"{% endif %}{% endif %}>
 	<div class="event-date">
 		<div class="event-day">{{ event.date|date('d') }}</div>
 		<div class="event-month">{{ fr_months[event.date|date('n')] }}</div>
 	</div>
 	<div>
-		<div class="event-title">{{ event.title }}</div>
+		<div class="event-title">{{ event.title }}{% if event_link %} <span class="event-more">En savoir plus →</span>{% endif %}</div>
 		<div class="event-meta">📍 {{ event.lieu }}{% if event.endDate and event.endDate|date('Y-m-d') != event.date|date('Y-m-d') %} · jusqu'au {{ event.endDate|date('d/m/Y') }}{% endif %}</div>
 	</div>
 	{% if event.type %}
 	<span class="event-type type-{{ event.type }}">{{ type_labels[event.type] ?? event.type|capitalize }}</span>
 	{% endif %}
-</div>
+</{{ event_link ? 'a' : 'div' }}>

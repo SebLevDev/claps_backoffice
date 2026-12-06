@@ -43,17 +43,20 @@ class EventCrudController extends AbstractCrudController
         $vanue = TextField::new('venue', 'vent.properties.venue');
         $isHighlight = Field::new('isHighlight', 'event.properties.is_highlight');
         $type = ChoiceField::new('type', 'event.properties.type')->setChoices(EventTypeEnum::cases());
+        $link = TextField::new('link', 'event.properties.link')
+            ->setRequired(false)
+            ->setHelp('event.properties.link_help');
         $videos = AssociationField::new('videos', 'event.crud.title.plural');
         $id = IntegerField::new('id', 'ID');
 
         if (Crud::PAGE_INDEX === $pageName) {
             return [$id, $name, $date, $vanue, $type, $isHighlight, $videos];
         } elseif (Crud::PAGE_DETAIL === $pageName) {
-            return [$id, $name, $date, $endDate, $vanue, $type, $isHighlight, $videos];
+            return [$id, $name, $date, $endDate, $vanue, $type, $isHighlight, $link, $videos];
         } elseif (Crud::PAGE_NEW === $pageName) {
-            return [$name, $date, $endDate, $vanue, $type, $isHighlight, $videos];
+            return [$name, $date, $endDate, $vanue, $type, $isHighlight, $link, $videos];
         } elseif (Crud::PAGE_EDIT === $pageName) {
-            return [$name, $date, $endDate, $vanue, $type, $isHighlight, $videos];
+            return [$name, $date, $endDate, $vanue, $type, $isHighlight, $link, $videos];
         }
     }
 }

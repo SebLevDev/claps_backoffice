@@ -33,6 +33,7 @@ class AgendaDataProvider
             'title'   => $event->getName(),
             'lieu'    => $event->getVenue(),
             'type'    => $event->getType()?->value,
+            'link'    => $event->getLink(),
         ];
     }
 }

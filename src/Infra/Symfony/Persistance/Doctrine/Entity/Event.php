@@ -39,6 +39,10 @@ class Event implements \Stringable
     #[ORM\Column(type: Types::STRING, enumType: EventTypeEnum::class, nullable: true)]
     private ?EventTypeEnum $type = null;
 
+    /** Lien optionnel (chemin interne « /shows/gala/2027 » ou URL externe) vers la page de l'événement. */
+    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    private ?string $link = null;
+
     #[ORM\OneToMany(targetEntity: Video::class, mappedBy: 'event', cascade: ['persist'])]
     private $videos;
 
@@ -125,6 +129,19 @@ class Event implements \Stringable
     public function setType(?EventTypeEnum $type): self
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+
+    public function setLink(?string $link): self
+    {
+        $link = null !== $link ? trim($link) : null;
+        $this->link = '' === $link ? null : $link;
 
         return $this;
     }
