@@ -1,0 +1,23 @@
+{#
+    Galerie d'une pièce : grande photo + vignettes cliquables (agrandissement en lightbox).
+    Variables : piece, size ('lg' sur la fiche pièce, 'sm' dans la fiche costume)
+#}
+{% set photos = piece.images|filter(i => i.path)|map(i => i.path) %}
+<div class="clothes-gallery clothes-gallery-{{ size|default('lg') }}">
+    {% if photos is not empty %}
+        <button type="button" class="clothes-gallery-main" onclick="openLightbox('{{ photos|first|e('js') }}', '{{ piece.name|e('js') }}')" aria-label="Agrandir la photo de {{ piece.name|e }}">
+            <img src="{{ photos|first|e }}" alt="{{ piece.name|e }}" loading="lazy">
+        </button>
+        {% if photos|length > 1 %}
+            <div class="clothes-gallery-thumbs">
+                {% for photo in photos|slice(1) %}
+                    <button type="button" onclick="openLightbox('{{ photo|e('js') }}', '{{ piece.name|e('js') }}')" aria-label="Agrandir la photo {{ loop.index + 1 }} de {{ piece.name|e }}">
+                        <img src="{{ photo|e }}" alt="" loading="lazy">
+                    </button>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="clothes-gallery-empty" aria-hidden="true">👗<span>Pas encore de photo</span></div>
+    {% endif %}
+</div>

@@ -1,13 +1,15 @@
+{% import 'member/clothes/_macros.html.twig' as clothes %}
 {% for piece in pieces %}
     <a href="{{ path('app_clothes_piece_show', {'id': piece.id }) }}" class="media-card">
         {% if piece.image %}
-            <img src="{{ piece.image|e }}" alt="{{ piece.name|e }}">
+            <img src="{{ piece.image|e }}" alt="{{ piece.name|e }}" loading="lazy">
         {% else %}
-            <img src="https://via.placeholder.com/300x400?text=Pas+d%27image" alt="{{ piece.name|e }}">
+            <div class="media-card-noimg" aria-hidden="true">👗</div>
         {% endif %}
         <div class="media-card-body">
             <h3>{{ piece.name|e }}</h3>
-            <span><img src="/bundles/easyadmin/images/flags/{{ piece.country }}.png" class="country-flag" style="height:13px" alt="">{{ piece.country|country }}</span>
+            {% if piece.clotheType %}<span>{{ piece.clotheType }}{% if piece.gender %} · {{ clothes.gender_label(piece.gender) }}{% endif %}</span>{% endif %}
+            <span>{{ clothes.country(piece.country) }}</span>
         </div>
     </a>
 {% else %}

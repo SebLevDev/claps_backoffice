@@ -1,0 +1,18 @@
+{# Libellé lisible du sexe (stocké en JSON : ["F"], ["M"], ["F","M"]) #}
+{% macro gender_label(gender) %}
+    {%- set labels = {F: 'Femme', M: 'Homme'} -%}
+    {%- set values = (gender ?? [])|filter(g => labels[g] is defined) -%}
+    {%- if values|length == 2 -%}Mixte{%- else -%}{{ values|map(g => labels[g])|join(', ') }}{%- endif -%}
+{% endmacro %}
+
+{# Drapeau + nom du pays #}
+{% macro country(code) %}
+    {%- if code -%}
+        <img src="/bundles/easyadmin/images/flags/{{ code }}.png" class="country-flag" style="height:13px" alt="">{{ code|country }}
+    {%- endif -%}
+{% endmacro %}
+
+{# Lieu : région et ville #}
+{% macro place(item) %}
+    {{- [item.area, item.city]|filter(v => v)|join(' · ') -}}
+{% endmacro %}

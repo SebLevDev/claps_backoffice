@@ -5,7 +5,14 @@
 {% block member_title %}Costumes{% endblock %}
 
 {% block member_main %}
-<div class="media-grid">
-    {% include 'member/clothescostume/_grid.html.twig' %}
-</div>
+    {% include 'member/clothes/_filters.html.twig' with {
+        action: path('app_clothes_costume_index'),
+        placeholder: 'Rechercher un costume (nom, code, région…)',
+        count: costumes|length,
+        noun: ['costume', 'costumes'],
+    } %}
+
+    <div class="media-grid">
+        {% include 'member/clothescostume/_grid.html.twig' %}
+    </div>
 {% endblock %}

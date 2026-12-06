@@ -21,6 +21,37 @@ class ClothesTypeRepository extends ServiceEntityRepository
         parent::__construct($registry, ClothesType::class);
     }
 
+
+    /**
+     * Types de pièces réellement utilisés, regroupés par catégorie pour un <select> :
+     * ['Sur-vêtements' => [id => 'Boléro', ...], ...].
+     *
+     * @param bool $inCostumes true : seulement les types présents dans au moins un costume
+     *
+     * @return array<string, array<int, string>>
+     */
+    public function getChoicesGroupedByCategory(bool $inCostumes = false): array
+    {
+        $qb = $this->createQueryBuilder('t')
+            ->select('t.id, t.name, category.name AS categoryName')
+            ->leftJoin('t.type', 'category')
+            ->innerJoin('t.clothesPieces', 'piece')
+            ->groupBy('t.id, t.name, category.name')
+            ->orderBy('category.name', 'ASC')
+            ->addOrderBy('t.name', 'ASC');
+
+        if ($inCostumes) {
+            $qb->innerJoin('piece.clothesCostumePieces', 'costumePiece');
+        }
+
+        $choices = [];
+        foreach ($qb->getQuery()->getArrayResult() as $row) {
+            $choices[$row['categoryName'] ?? 'Autres'][$row['id']] = $row['name'];
+        }
+
+        return $choices;
+    }
+
     // /**
     //  * @return ClothesType[] Returns an array of ClothesType objects
     //  */

@@ -585,6 +585,44 @@
     .pill { display:inline-block; padding:5px 14px; border-radius:99px; font-size:.75rem; font-weight:600; cursor:pointer; border:1.5px solid var(--c-border); color:var(--c-muted); transition:all .2s; font-family:inherit; background:#fff; }
     .pill.active,.pill:hover { border-color:var(--c-red); color:var(--c-red); background:var(--c-red-lt); }
     .notice { padding:14px 18px; border-radius:var(--r); background:var(--c-red-lt); border:1px solid rgba(234,96,69,.2); color:var(--c-brown); font-size:.88rem; }
+    /* ─── COSTUMES (espace membre) ─── */
+    .filter-count { font-size:.82rem; color:var(--c-muted); margin:-8px 0 16px; }
+    .media-card-noimg { aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; font-size:3rem; background:#eceef1; }
+    .back-link { font-size:.85rem; font-weight:600; color:var(--c-red); text-decoration:none; }
+    .clothes-heading { font-size:1.25rem; margin:32px 0 16px; }
+    .clothes-facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:14px 20px; margin:0; }
+    .clothes-facts dt { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--c-muted); margin-bottom:3px; }
+    .clothes-facts dd { margin:0; font-size:.92rem; display:flex; align-items:center; gap:6px; }
+    .clothes-sections { margin-top:16px; font-size:.85rem; color:var(--c-muted); display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .clothes-sections .card-tag { margin:0; text-decoration:none; }
+    .clothes-summary:hover, .clothes-piece:hover, .clothes-costume-block:hover, .clothes-piece-detail .card:hover { transform:none; }
+    .clothes-type { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--c-red); margin-bottom:6px; }
+    .clothes-meta { font-size:.8rem; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .clothes-desc { font-size:.85rem; margin-top:8px; }
+    .clothes-pieces { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+    .clothes-piece h3 { font-size:1rem; margin-bottom:2px; }
+    .clothes-piece h3 a, .clothes-costume-block h3 a { color:var(--c-text); text-decoration:none; }
+    .clothes-piece h3 a:hover, .clothes-costume-block h3 a:hover { color:var(--c-red); }
+    .clothes-piece .card-body { padding:14px 16px 16px; }
+    .clothes-gallery button { padding:0; border:0; background:none; cursor:zoom-in; display:block; width:100%; }
+    .clothes-gallery img { display:block; width:100%; object-fit:cover; background:#eceef1; }
+    .clothes-gallery-main img { aspect-ratio:3/4; }
+    .clothes-gallery-sm .clothes-gallery-main img { aspect-ratio:1/1; }
+    .clothes-gallery-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; }
+    .clothes-gallery-thumbs img { aspect-ratio:1/1; border-radius:4px; }
+    .clothes-gallery-empty { aspect-ratio:1/1; display:flex; flex-direction:column; gap:6px; align-items:center; justify-content:center; font-size:3rem; background:#eceef1; }
+    .clothes-gallery-empty span { font-size:.78rem; color:var(--c-muted); }
+    .clothes-gallery-lg .clothes-gallery-empty { aspect-ratio:3/4; }
+    .clothes-piece-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:20px; align-items:start; }
+    .clothes-costume-block { margin-bottom:14px; }
+    .clothes-costume-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+    .clothes-costume-head h3 { font-size:1.05rem; margin-bottom:2px; }
+    .clothes-with { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--c-muted); margin:16px 0 8px; }
+    .clothes-mini-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; }
+    .clothes-mini { text-decoration:none; color:var(--c-text); font-size:.75rem; line-height:1.3; }
+    .clothes-mini img, .clothes-mini-noimg { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:var(--r); display:flex; align-items:center; justify-content:center; background:#eceef1; font-size:1.8rem; margin-bottom:4px; border:1px solid var(--c-border); }
+    .clothes-mini:hover img { border-color:var(--c-red); }
+    @media(max-width:700px){ .clothes-piece-detail { grid-template-columns:1fr; } }
     .costume-card { background:#fff; border:1px solid var(--c-border); border-radius:var(--r-lg); overflow:hidden; transition:all .2s; box-shadow:var(--shadow); }
     .costume-card:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
     .costume-thumb { height:140px; background:#eceef1; display:flex; align-items:center; justify-content:center; font-size:3.5rem; }

@@ -5,7 +5,12 @@
 {% block member_title %}Pièces de costumes{% endblock %}
 
 {% block member_main %}
-    {% include 'member/clothespiece/_form_filter.html.twig' %}
+    {% include 'member/clothes/_filters.html.twig' with {
+        action: path('app_clothes_piece_index'),
+        placeholder: 'Rechercher une pièce (nom, code, type…)',
+        count: pieces|length,
+        noun: ['pièce', 'pièces'],
+    } %}
 
     <div class="media-grid">
         {% include 'member/clothespiece/_grid.html.twig' %}

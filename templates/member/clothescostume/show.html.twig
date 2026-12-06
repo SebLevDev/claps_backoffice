@@ -1,0 +1,51 @@
+{% extends 'member/_layout.html.twig' %}
+{% import 'member/clothes/_macros.html.twig' as clothes %}
+
+{% block title %}{{ costume.name|e }} – Costumes – Clap'Sabots{% endblock %}
+{% block member_eyebrow %}Costume{% endblock %}
+{% block member_title %}{{ costume.name|e }}{% endblock %}
+
+{% block member_main %}
+<p class="mb-16"><a href="{{ path('app_clothes_costume_index') }}" class="back-link">← Tous les costumes</a></p>
+
+<div class="card clothes-summary">
+    <div class="card-body">
+        <dl class="clothes-facts">
+            {% if costume.country %}<div><dt>Pays</dt><dd>{{ clothes.country(costume.country) }}</dd></div>{% endif %}
+            {% if costume.area or costume.city %}<div><dt>Région</dt><dd>{{ clothes.place(costume) }}</dd></div>{% endif %}
+            {% if costume.gender %}<div><dt>Sexe</dt><dd>{{ clothes.gender_label(costume.gender) }}</dd></div>{% endif %}
+            {% if costume.season %}<div><dt>Saison</dt><dd>{{ costume.season }}</dd></div>{% endif %}
+            {% if costume.clotheOpportunity %}<div><dt>Occasion</dt><dd>{{ costume.clotheOpportunity }}</dd></div>{% endif %}
+            <div><dt>Code</dt><dd>{{ costume.code }}</dd></div>
+            <div><dt>Pièces</dt><dd>{{ pieces|length }}</dd></div>
+        </dl>
+        {% if costume.sections|length > 0 %}
+            <p class="clothes-sections">Dansé par :
+                {% for section in costume.sections %}<span class="card-tag">{{ section }}</span>{% endfor %}
+            </p>
+        {% endif %}
+        {% if costume.description %}<p class="text-muted mt-16">{{ costume.description|e }}</p>{% endif %}
+    </div>
+</div>
+
+<h2 class="clothes-heading">Les pièces de ce costume</h2>
+
+{% if pieces is empty %}
+    <p class="text-muted">Aucune pièce n'est encore associée à ce costume.</p>
+{% else %}
+    <div class="clothes-pieces">
+        {% for piece in pieces %}
+            <article class="card clothes-piece">
+                {% include 'member/clothes/_gallery.html.twig' with {piece: piece, size: 'sm'} %}
+                <div class="card-body">
+                    {% if piece.clotheType %}<p class="clothes-type">{{ piece.clotheType.type ? piece.clotheType.type ~ ' › ' }}{{ piece.clotheType }}</p>{% endif %}
+                    <h3><a href="{{ path('app_clothes_piece_show', {id: piece.id}) }}">{{ piece.name|e }}</a></h3>
+                    <p class="text-muted clothes-meta">{{ piece.code }}{% if piece.gender %} · {{ clothes.gender_label(piece.gender) }}{% endif %}</p>
+                    {% if piece.description %}<p class="clothes-desc">{{ piece.description|e }}</p>{% endif %}
+                    <a href="{{ path('app_clothes_piece_show', {id: piece.id}) }}" class="card-more">Voir la pièce →</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

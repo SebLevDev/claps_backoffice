@@ -52,36 +52,55 @@ class ClothesPieceRepository extends ServiceEntityRepository
     {
         /** @var QueryBuilder $query */
         $query = $this->createQueryBuilder('cp')
-            ->leftJoin('cp.sections', 'section')
+            ->leftJoin('cp.images', 'image')
+            ->addSelect('image')
+            ->leftJoin('cp.clotheType', 'clotheType')
+            ->addSelect('clotheType')
             ->setFirstResult($params->getOffset())
             ->setMaxResults($params->getLimit());
 
-        if ($params->has('search')) {
-            $searchs = explode(" ", (string) $params->get('search'));
+        if ($params->has('search') && '' !== trim((string) $params->get('search'))) {
+            $searchs = preg_split('/\s+/', trim((string) $params->get('search')));
             foreach ($searchs as $key => $search) {
-                $search = iconv('UTF-8','UTF-8//IGNORE', $search);
+                $search = iconv('UTF-8', 'UTF-8//IGNORE', $search);
                 $query
-                    ->andWhere('cp.name LIKE :search'.$key)
+                    ->andWhere(sprintf('(cp.name LIKE :search%1$d OR cp.code LIKE :search%1$d OR cp.description LIKE :search%1$d OR clotheType.name LIKE :search%1$d)', $key))
                     ->setParameter('search'.$key, '%'.$search.'%');
             }
-
         }
 
-        if ($params->has('country') && strlen((string) $params->get('country'))>0) {
+        if ($params->has('country') && strlen((string) $params->get('country')) > 0) {
             $query
                 ->andWhere('cp.country = :country')
                 ->setParameter('country', $params->get('country'));
         }
 
-        if ($params->has('sections') && strlen((string) $params->get('sections'))>0) {
+        if (in_array($params->get('gender'), ['M', 'F'], true)) {
+            // gender est un tableau JSON (["F"], ["M"], ["F","M"])
             $query
-                ->andWhere('section.id = :sections')
-                ->setParameter('sections', $params->get('sections'));
+                ->andWhere('cp.gender LIKE :gender')
+                ->setParameter('gender', '%"'.$params->get('gender').'"%');
         }
 
-        $query->addOrderBy("cp.country", "ASC");
-        foreach($params->getOrderBy() as $key=>$value) {
-            $query->addOrderBy("cp.".$key, $value);
+        if ($params->has('type') && ctype_digit((string) $params->get('type'))) {
+            $query
+                ->andWhere('clotheType.id = :type')
+                ->setParameter('type', (int) $params->get('type'));
+        }
+
+        if ($params->has('sections') && ctype_digit((string) $params->get('sections'))) {
+            // MEMBER OF : filtre sans jointure sur les sections
+            $query
+                ->andWhere(':sections MEMBER OF cp.sections')
+                ->setParameter('sections', (int) $params->get('sections'));
+        }
+
+        $query
+            ->addOrderBy('cp.country', 'ASC')
+            ->addOrderBy('cp.name', 'ASC')
+            ->addOrderBy('image.position', 'ASC');
+        foreach ($params->getOrderBy() as $key => $value) {
+            $query->addOrderBy('cp.'.$key, $value);
         }
 
         return $query;

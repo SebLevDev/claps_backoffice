@@ -1,3 +1,4 @@
+{% import 'member/clothes/_macros.html.twig' as clothes %}
 {% for costume in costumes %}
     {% set costumeImage = null %}
     {% for costumePiece in costume.clothesCostumePieces %}
@@ -5,19 +6,18 @@
             {% set costumeImage = costumePiece.piece.image %}
         {% endif %}
     {% endfor %}
-    <div class="costume-card">
-        <div class="costume-thumb">
-            {% if costumeImage %}
-                <img src="{{ costumeImage }}" alt="{{ costume.name|e }}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='🎽'">
-            {% else %}
-                🎽
-            {% endif %}
+    <a href="{{ path('app_clothes_costume_show', {id: costume.id}) }}" class="media-card">
+        {% if costumeImage %}
+            <img src="{{ costumeImage|e }}" alt="{{ costume.name|e }}" loading="lazy">
+        {% else %}
+            <div class="media-card-noimg" aria-hidden="true">🎽</div>
+        {% endif %}
+        <div class="media-card-body">
+            <h3>{{ costume.name|e }}</h3>
+            <span>{{ costume.clothesCostumePieces|length }} pièce{{ costume.clothesCostumePieces|length > 1 ? 's' }}{% if costume.gender %} · {{ clothes.gender_label(costume.gender) }}{% endif %}</span>
+            <span>{{ clothes.country(costume.country) }}</span>
         </div>
-        <div class="costume-info">
-            <h4>{{ costume.name|e }}</h4>
-            <p>{{ costume.country|country }}</p>
-        </div>
-    </div>
+    </a>
 {% else %}
     <p class="text-muted">Aucun costume trouvé.</p>
 {% endfor %}

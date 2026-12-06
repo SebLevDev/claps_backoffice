@@ -16,8 +16,8 @@
 
         <div class="sidebar-section">Danses & costumes</div>
         <a href="{{ path('app_dance_index') }}" class="sidebar-item {{ member_route in ['app_dance_index', 'app_dance_show', 'app_dance_show_legacy'] ? 'active' }}">Danses</a>
-        <a href="{{ path('app_clothes_piece_index') }}" class="sidebar-item {{ member_route in ['app_clothes_piece_index', 'app_clothes_piece_show'] ? 'active' }}">Pièces de costume</a>
-        <a href="{{ path('app_clothes_costume_index') }}" class="sidebar-item {{ member_route == 'app_clothes_costume_index' ? 'active' }}">Costumes</a>
+        <a href="{{ path('app_clothes_piece_index') }}" class="sidebar-item {{ member_route starts with 'app_clothes_piece' ? 'active' }}">Pièces de costume</a>
+        <a href="{{ path('app_clothes_costume_index') }}" class="sidebar-item {{ member_route starts with 'app_clothes_costume' ? 'active' }}">Costumes</a>
 
         <div class="sidebar-section">Vie du club</div>
         <a href="{{ path('app_document_index') }}" class="sidebar-item {{ member_route == 'app_document_index' ? 'active' }}">Documents</a>

@@ -1,0 +1,61 @@
+{#
+    Filtres communs aux listes de costumes et de pièces.
+    Variables : action (URL), placeholder, countries (code => nom), types (catégorie => [id => nom]),
+                sections (optionnel), count (nombre de résultats), noun ([singulier, pluriel])
+#}
+{% set q = app.request.query %}
+{% set has_filters = q.all|filter((v, k) => k != 'page' and v is not same as('') and v is not null)|length > 0 %}
+<form class="filter-form" action="{{ action }}" method="get">
+    <div class="filter-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" name="search" placeholder="{{ placeholder }}" value="{{ q.get('search') }}" aria-label="{{ placeholder }}">
+    </div>
+    <div class="filter-fields">
+        <div class="filter-field">
+            <label for="filter-gender">Sexe</label>
+            <select id="filter-gender" name="gender" class="form-control" onchange="this.form.submit()">
+                <option value="">Tous</option>
+                <option value="F" {{ q.get('gender') == 'F' ? 'selected' }}>Femme</option>
+                <option value="M" {{ q.get('gender') == 'M' ? 'selected' }}>Homme</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="filter-country">Pays</label>
+            <select id="filter-country" name="country" class="form-control" onchange="this.form.submit()">
+                <option value="">Tous les pays</option>
+                {% for code, label in countries %}
+                    <option value="{{ code }}" {{ q.get('country') == code ? 'selected' }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="filter-type">Type de pièce</label>
+            <select id="filter-type" name="type" class="form-control" onchange="this.form.submit()">
+                <option value="">Tous les types</option>
+                {% for category, choices in types %}
+                    <optgroup label="{{ category }}">
+                        {% for id, label in choices %}
+                            <option value="{{ id }}" {{ q.get('type') == id ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                    </optgroup>
+                {% endfor %}
+            </select>
+        </div>
+        {% if sections is defined and sections %}
+            <div class="filter-field">
+                <label for="filter-sections">Section</label>
+                <select id="filter-sections" name="sections" class="form-control" onchange="this.form.submit()">
+                    <option value="">Toutes les sections</option>
+                    {% for section in sections %}
+                        <option value="{{ section.id }}" {{ q.get('sections') == section.id ? 'selected' }}>{{ section }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        <div class="filter-actions">
+            {% if has_filters %}<a href="{{ action }}" class="filter-reset">Réinitialiser</a>{% endif %}
+            <button type="submit" class="btn btn-primary btn-sm">Rechercher</button>
+        </div>
+    </div>
+</form>
+<p class="filter-count">{{ count }} {{ count > 1 ? noun[1] : noun[0] }}{{ has_filters ? ' correspondant à votre recherche' }}</p>
