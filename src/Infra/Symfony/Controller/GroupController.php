@@ -73,6 +73,12 @@ class GroupController extends AbstractController
         return $this->render('group/shows/gala.html.twig');
     }
 
+    #[Route('/shows/gala/2027', name: 'app_shows_gala_2027')]
+    public function showsGala2027Action(): Response
+    {
+        return $this->render('group/shows/gala-2027.html.twig');
+    }
+
     #[Route('/shows/prestations', name: 'app_shows_prestations')]
     public function showsPrestationsAction(): Response
     {

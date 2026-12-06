@@ -36,6 +36,7 @@ class SitemapController extends AbstractController
         ['route' => 'app_friends',             'changefreq' => 'monthly', 'priority' => '0.5'],
         ['route' => 'app_shows',               'changefreq' => 'monthly', 'priority' => '0.7'],
         ['route' => 'app_shows_gala',          'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['route' => 'app_shows_gala_2027',     'changefreq' => 'weekly',  'priority' => '0.8'],
         ['route' => 'app_shows_prestations',   'changefreq' => 'monthly', 'priority' => '0.6'],
         ['route' => 'app_shows_ecoles',        'changefreq' => 'monthly', 'priority' => '0.6'],
         ['route' => 'app_shows_festivals',     'changefreq' => 'monthly', 'priority' => '0.6'],
