@@ -1,0 +1,19 @@
+{# État de l'attestation de mutuelle d'une affiliation (colonne admin) #}
+{% set memberShip = entity.instance %}
+{% set status = memberShip.insuranceStatus %}
+{% if status == 'sent' %}
+    <span class="badge badge-success" title="Envoyée par email le {{ memberShip.insuranceSentAt|date('d/m/Y à H:i') }}">
+        <i class="fa fa-check"></i> Envoyée le {{ memberShip.insuranceSentAt|date('d/m/Y') }}
+    </span>
+{% elseif status == 'to_send' %}
+    <span class="badge badge-warning" title="En ordre de paiement, attestation pas encore envoyée">
+        <i class="fa fa-paper-plane"></i> À envoyer
+    </span>
+{% elseif status == 'incomplete' %}
+    {% set reason = memberShip.insuranceBlockingReason is null ? 'Email du membre manquant ou invalide' : memberShip.insuranceBlockingReason %}
+    <span class="badge badge-danger" title="{{ reason }}">
+        <i class="fa fa-triangle-exclamation"></i> {{ reason }}
+    </span>
+{% else %}
+    <span class="badge badge-secondary" title="Cotisation non payée">—</span>
+{% endif %}

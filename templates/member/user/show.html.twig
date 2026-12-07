@@ -74,6 +74,13 @@
                                 <span class="badge badge-red">❌ Non payé</span>
                             {% endif %}
                         </td>
+                        <td>
+                            {% if memberShip.insuranceBlockingReason is null %}
+                                <a href="{{ path('app_user_insurance_download', {id: memberShip.id}) }}" class="btn btn-outline btn-sm" style="white-space:nowrap">📄 Attestation mutuelle</a>
+                            {% elseif memberShip.isPaid %}
+                                <small class="text-muted" title="{{ memberShip.insuranceBlockingReason }}">Attestation indisponible : {{ memberShip.insuranceBlockingReason|lower }}</small>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% endfor %}
             </table>

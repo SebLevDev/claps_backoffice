@@ -36,6 +36,11 @@
             <p class="hero-eyebrow">{% block member_eyebrow %}Espace membre{% endblock %}</p>
             <h1>{% block member_title %}{% endblock %}</h1>
         </div>
+        {% for type, messages in app.flashes(['success', 'danger']) %}
+            {% for message in messages %}
+                <div class="notice mb-16">{{ type == 'success' ? '✅' : '⚠️' }} {{ message|trans }}</div>
+            {% endfor %}
+        {% endfor %}
         {% block member_main %}{% endblock %}
     </div>
 </div>

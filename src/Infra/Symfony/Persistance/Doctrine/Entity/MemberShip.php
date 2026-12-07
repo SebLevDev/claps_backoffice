@@ -33,6 +33,10 @@ class MemberShip implements \Stringable
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
     private $subscriptionPaidAt;
 
+    /** Date d'envoi par email de l'attestation de mutuelle (null = jamais envoyée). */
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $insuranceSentAt = null;
+
     #[ORM\ManyToOne(targetEntity: ClubYear::class, inversedBy: 'memberShips')]
     #[ORM\JoinColumn(nullable: false)]
     private $clubYear;
@@ -177,6 +181,35 @@ class MemberShip implements \Stringable
     public function isPaid(): bool
     {
         return $this->subscriptionPaidAt !== null;
+    }
+
+    public function getInsuranceSentAt(): ?\DateTimeInterface
+    {
+        return $this->insuranceSentAt;
+    }
+
+    public function setInsuranceSentAt(?\DateTimeInterface $insuranceSentAt): self
+    {
+        $this->insuranceSentAt = $insuranceSentAt;
+
+        return $this;
+    }
+
+    public function isInsuranceSent(): bool
+    {
+        return $this->insuranceSentAt !== null;
+    }
+
+    /** État de l'attestation de mutuelle, voir InsuranceCertificate::STATUS_*. */
+    public function getInsuranceStatus(): string
+    {
+        return \Domain\MemberShip\InsuranceCertificate::status($this);
+    }
+
+    /** Pourquoi l'attestation ne peut pas être générée (null si elle peut l'être). */
+    public function getInsuranceBlockingReason(): ?string
+    {
+        return \Domain\MemberShip\InsuranceCertificate::blockingReason($this);
     }
 
     public function getDiscount(): string
